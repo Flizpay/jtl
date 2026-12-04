@@ -78,7 +78,7 @@ class FlizPayService
      */
     public function generateWebhookKey(): array
     {
-        $res = $this->client->request("GET", "/business/generate-webhook-key");
+        $res = $this->client->request("POST", "/business/generate-webhook-key");
         if ($res["status"] === 0) {
             return ["ok" => false, "transport" => true, "key" => null];
         }
